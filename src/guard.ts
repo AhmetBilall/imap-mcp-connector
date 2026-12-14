@@ -23,7 +23,8 @@ export function isAllowed(config: Config, email: string, imapHost: string): bool
   const host = imapHost.toLowerCase();
   const domains = config.allowedEmailDomains;
   const hosts = config.allowedImapHosts;
-  const domainOk = domains.length === 0 || domains.includes(domain);
+  // An entry containing '@' allows exactly that address (e.g. one person on a shared domain).
+  const domainOk = domains.length === 0 || domains.includes(domain) || domains.includes(email.trim().toLowerCase());
   const hostOk = hosts.length === 0 || hosts.includes('*') || hosts.includes(host);
   return domainOk && hostOk;
 }

@@ -1,25 +1,13 @@
+# Local change: Caddy removed. cloudflared (on the host) is the single reverse proxy.
 services:
   app:
     build: .
     env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"
     volumes:
       - app_data:/data
-    restart: unless-stopped
-  caddy:
-    image: caddy:2
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMAIN: ${DOMAIN}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-    depends_on:
-      app:
-        condition: service_healthy
     restart: unless-stopped
 
 volumes:
   app_data:
-  caddy_data:
